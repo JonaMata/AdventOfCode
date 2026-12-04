@@ -42,13 +42,11 @@ def find_instruction_length(val):
     return len(instr)
 
 def alt_find_instruction_length(val):
-    val = [x for x in val]
     for l in range(1, len(val)):
         for i in range(l):
-            vals = val[i::l]
-            check = "?"
+            check = val[i]
             err = False
-            for check_val in vals:
+            for check_val in val[i::l]:
                 if check_val != "?":
                     if check == "?":
                         check = check_val
@@ -62,23 +60,21 @@ def alt_find_instruction_length(val):
     return len(val)
 
 def part1(vals):
-    tot_instr = 0
-
-    for val in vals:
-        # for l in range(1, len(val)):
-        #     if find_instructions(val, l):
-        #         tot_instr += l
-        #         break
-        # else:
-        #     tot_instr += len(val)
-        tot_instr += find_instruction_length(val)
-
-    star1 = tot_instr
+    # tot_instr = 0
+    #
+    # for val in vals:
+    #     for l in range(1, len(val)):
+    #         if find_instructions(val, l):
+    #             tot_instr += l
+    #             break
+    #     else:
+    #         tot_instr += len(val)
+    # star1 = tot_instr
+    star1 = sum(find_instruction_length(val) for val in vals)
     return star1
 
 def part2(vals):
     val = "".join(vals)
-
     star2 = alt_find_instruction_length(val)
     return star2
 
