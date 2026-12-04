@@ -7,7 +7,7 @@ import os
 import click
 from click import echo, style, secho
 import requests
-from datetime import datetime
+from datetime import datetime, UTC
 from dotenv import dotenv_values
 from importlib.resources import as_file, files
 
@@ -65,13 +65,13 @@ def init_day(year, day, session_id):
 
 @click.group()
 def cli():
-    click.clear()
+    # click.clear()
     secho(logo)
 
 
 @cli.command()
 @click.option("--date", type=click.DateTime(formats=["%Y-%d", "%Y%d"]), default=datetime.today())
-def init(date: datetime):
+def init(date: datetime | None):
     session_id = dotenv_values()['SESSION_ID']
     if date is not None:
         if int(date.year) < 2015:
@@ -83,8 +83,7 @@ def init(date: datetime):
 
     else:
         # Get current time in UTC
-        init_time = datetime.utcnow()
-        release_time = datetime.utcnow().replace(hour=5, minute=0, second=0)
+        init_time = datetime.now(UTC)
         year, day = str(init_time.year), str(init_time.day)
 
         # Check if it is December yet
