@@ -41,6 +41,26 @@ def find_instruction_length(val):
             break
     return len(instr)
 
+def alt_find_instruction_length(val):
+    val = [x for x in val]
+    for l in range(1, len(val)):
+        for i in range(l):
+            vals = val[i::l]
+            check = "?"
+            err = False
+            for check_val in vals:
+                if check_val != "?":
+                    if check == "?":
+                        check = check_val
+                    elif check != check_val:
+                        err = True
+                        break
+            if err:
+                break
+        else:
+            return l
+    return len(val)
+
 def part1(vals):
     tot_instr = 0
 
@@ -59,7 +79,7 @@ def part1(vals):
 def part2(vals):
     val = "".join(vals)
 
-    star2 = find_instruction_length(val)
+    star2 = alt_find_instruction_length(val)
     return star2
 
 
