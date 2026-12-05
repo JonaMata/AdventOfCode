@@ -41,14 +41,14 @@ def part2(vals):
     nums = set()
     nums.add(0)
 
-    queue = [(0, 0)]
+    queue = [0]
     while len(queue) > 0:
-        (depth, val) = queue.pop(0)
+        val = queue.pop(0)
         for b in vals:
             new_val = b(val)
             if 0 < new_val < 10000 and new_val not in nums:
                     nums.add(new_val)
-                    queue.append((depth+1, new_val))
+                    queue.append(new_val)
     star2 = sum(nums)
     return star2
 
